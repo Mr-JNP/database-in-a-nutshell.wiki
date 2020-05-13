@@ -90,6 +90,51 @@ ALTER TABLE employees
 
 ```
 
+## 1.7. Add Primary Key constraint
+```
+-- Syntax
+ALTER TABLE table_name
+ADD PRIMARY KEY (column_name)
+
+-- Example
+ALTER TABLE Staff
+ADD PRIMARY KEY (StaffID)
+```
+
+## 1.8. Add Foreign Key constraint
+```
+-- Syntax
+ALTER TABLE table_name
+ADD FOREIGN KEY (column_name_in_the_table)
+REFERENCES table_name_containing_PK(column_name_of_PK)
+
+-- Example
+ALTER TABLE Staff
+ADD FOREIGN KEY (StaffDeptID)
+REFERENCES Department(DeptID)
+```
+
+## 1.9. Primary Key and Foreign Key
+```
+-- Syntax
+CREATE TABLE table_name
+(
+     col_name1 datatype1 NOT NULL PRIMARY KEY,
+     col_name2 datatype2 NOT NULL,
+     col_name3 datatype3 FOREIGN KEY REFERENCES table2(table2_primary_key),
+     ...
+)
+
+-- Example
+CREATE TABLE NewStaff
+(
+     StaffID int NOT NULL PRIMARY KEY,
+     LastName varchar(50) NOT NULL,
+     FirstName varchar(50),
+     StaffDeptID int FOREIGN KEY REFERENCES Department(DeptID)
+)
+```
+
 # 2. DML
 DML is short name of **Data Manipulation Language** which deals with data manipulation and includes most common SQL statements such `SELECT`, `INSERT`, `UPDATE`, `DELETE`, etc., and it is used to store, modify, retrieve, delete and update data in a database.
 
